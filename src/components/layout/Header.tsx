@@ -2,6 +2,7 @@ import { Moon, Sun, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/hooks/useTheme';
 import { useResponsive } from '@/hooks/useResponsive';
+import { DEMO_MODE } from '@/lib/demoApi';
 
 interface HeaderProps {
   title?: string;
@@ -40,6 +41,14 @@ export function Header({ title, showThemeToggle = true, onMenuClick }: HeaderPro
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
+          {DEMO_MODE && (
+            <span
+              className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+              title="A API foi desligada; os números são ilustrativos"
+            >
+              {isMobile ? 'Demonstração' : 'Demonstração com dados de exemplo'}
+            </span>
+          )}
           {showThemeToggle && (
             <Button
               variant="ghost"

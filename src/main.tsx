@@ -6,6 +6,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from './providers/ThemeProvider';
 import { Toaster } from './components/ui/sonner';
 import { LoadingProvider } from './providers/LoadingProvider';
+import { installDemoApi } from './lib/demoApi';
+
+// A API original foi desligada: o painel roda com dados de exemplo (VITE_DEMO_MODE=false desliga).
+installDemoApi();
 
 const queryClient = new QueryClient();
 
