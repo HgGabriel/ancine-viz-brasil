@@ -1,4 +1,5 @@
 import { useRootScale } from "@/hooks/useRootScale";
+import { formatAxisNumber, valuesOf, yAxisWidth } from "@/lib/axis";
 import React from 'react';
 import {
   LineChart as RechartsLineChart,
@@ -55,12 +56,8 @@ export const LineChart = <TData extends Record<string, any>>({
     return [value, name];
   };
 
-  const formatAxisValue = (value: string | number) => {
-    if (typeof value === 'number') {
-      return value.toLocaleString('pt-BR');
-    }
-    return value;
-  };
+  const tickFont = 12 * scale;
+  const axisWidth = yAxisWidth(valuesOf(data, yAxisKeys), tickFont);
 
   return (
     <ResponsiveContainer width="100%" height={height * scale}>
@@ -69,7 +66,7 @@ export const LineChart = <TData extends Record<string, any>>({
         margin={{
           top: 20,
           right: 30,
-          left: 20,
+          left: 4,
           bottom: 5,
         }}
       >
@@ -77,12 +74,13 @@ export const LineChart = <TData extends Record<string, any>>({
         
         <XAxis 
           dataKey={xAxisKey as string}
-          className="text-xs"
+          tick={{ fontSize: tickFont }}
         />
         
         <YAxis 
-          tickFormatter={formatAxisValue}
-          className="text-xs"
+          tickFormatter={formatAxisNumber}
+          tick={{ fontSize: tickFont }}
+          width={axisWidth}
         />
         
         <Tooltip

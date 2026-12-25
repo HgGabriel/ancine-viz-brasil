@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import { useResponsive } from "@/hooks/useResponsive";
 import { cn } from "@/lib/utils";
+import { formatAxisNumber, valuesOf, yAxisWidth } from "@/lib/axis";
 
 interface BarChartProps {
   data: Array<Record<string, any>>;
@@ -154,6 +155,8 @@ export const BarChart: React.FC<BarChartProps> = ({
   };
 
   const margins = getMargins();
+  const valueTickFont = (isMobile ? 10 : 12) * scale;
+  const valueAxisWidth = yAxisWidth(valuesOf(data, yAxisKeys), valueTickFont);
 
   return (
     <div className="w-full overflow-hidden">
@@ -198,9 +201,9 @@ export const BarChart: React.FC<BarChartProps> = ({
                 height={isMobile ? 60 : 30}
               />
               <YAxis
-                tickFormatter={formatAxisValue}
-                className={cn("text-xs", isMobile && "text-[10px]")}
-                tick={{ fontSize: isMobile ? 10 : 12 }}
+                tickFormatter={formatAxisNumber}
+                tick={{ fontSize: valueTickFont }}
+                width={valueAxisWidth}
               />
             </>
           )}
