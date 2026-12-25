@@ -1,3 +1,4 @@
+import { useRootScale } from "@/hooks/useRootScale";
 import React, { useState, memo, useMemo } from 'react';
 import {
   ComposableMap,
@@ -49,6 +50,7 @@ const stateNames: Record<string, string> = {
 
 export const InteractiveBrazilMap: React.FC<InteractiveBrazilMapProps> = memo(
   ({ data, isLoading = false, height = 500 }) => {
+  const scale = useRootScale();
     const [hoveredState, setHoveredState] = useState<string | null>(null);
 
     const processedData = useMemo(() => {
@@ -73,7 +75,7 @@ export const InteractiveBrazilMap: React.FC<InteractiveBrazilMapProps> = memo(
       return (
         <div
           className="flex items-center justify-center bg-muted/20 rounded-md"
-          style={{ height }}
+          style={{ height: height * scale }}
         >
           <span className="text-muted-foreground">Carregando mapa do Brasil...</span>
         </div>
@@ -81,7 +83,7 @@ export const InteractiveBrazilMap: React.FC<InteractiveBrazilMapProps> = memo(
     }
 
     return (
-      <div className="relative w-full bg-slate-50/50 rounded-lg border border-border overflow-hidden" style={{ height }}>
+      <div className="relative w-full bg-slate-50/50 rounded-lg border border-border overflow-hidden" style={{ height: height * scale }}>
         
         <ComposableMap
           projection="geoMercator"

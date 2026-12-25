@@ -1,3 +1,4 @@
+import { useRootScale } from "@/hooks/useRootScale";
 import React from 'react';
 import {
   LineChart as RechartsLineChart,
@@ -35,11 +36,12 @@ export const LineChart = <TData extends Record<string, any>>({
   height = 300,
   strokeWidth = 2,
 }: React.PropsWithChildren<LineChartProps<TData>>) => {
+  const scale = useRootScale();
   if (isLoading || !data || data.length === 0) {
     return (
       <div 
         className="flex items-center justify-center bg-muted/20 rounded-md"
-        style={{ height }}
+        style={{ height: height * scale }}
       >
         <span className="text-muted-foreground">Carregando dados...</span>
       </div>
@@ -61,7 +63,7 @@ export const LineChart = <TData extends Record<string, any>>({
   };
 
   return (
-    <ResponsiveContainer width="100%" height={height}>
+    <ResponsiveContainer width="100%" height={height * scale}>
       <RechartsLineChart
         data={data}
         margin={{

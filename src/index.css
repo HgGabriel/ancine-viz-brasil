@@ -146,6 +146,12 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 
+  /* Em telas grandes (2K, 4K) a interface cresce junto com a janela,
+     em vez de ficar pequena no meio do espaço. Até ~1920px fica em 16px. */
+  html {
+    font-size: clamp(1rem, min(0.85vw, 1.5vh), 1.375rem);
+  }
+
   #root {
     @apply h-full overflow-hidden;
   }

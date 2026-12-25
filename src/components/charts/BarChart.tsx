@@ -1,3 +1,4 @@
+import { useRootScale } from "@/hooks/useRootScale";
 import React from "react";
 import {
   BarChart as RechartsBarChart,
@@ -44,6 +45,7 @@ export const BarChart: React.FC<BarChartProps> = ({
   height,
   responsive = true,
 }) => {
+  const scale = useRootScale();
   const { isMobile, isTablet, getChartHeight } = useResponsive();
 
   // Calculate responsive height
@@ -87,7 +89,7 @@ export const BarChart: React.FC<BarChartProps> = ({
     return (
       <div
         className="flex flex-col items-center justify-center bg-muted/20 rounded-md space-y-3"
-        style={{ height: chartHeight }}
+        style={{ height: chartHeight * scale }}
       >
         <div className="animate-spin rounded-full h-8 w-8 border-2 border-muted border-t-primary" />
         <span
@@ -106,7 +108,7 @@ export const BarChart: React.FC<BarChartProps> = ({
     return (
       <div
         className="flex items-center justify-center bg-muted/10 rounded-md border-2 border-dashed border-muted"
-        style={{ height: chartHeight }}
+        style={{ height: chartHeight * scale }}
       >
         <span
           className={cn(
@@ -155,7 +157,7 @@ export const BarChart: React.FC<BarChartProps> = ({
 
   return (
     <div className="w-full overflow-hidden">
-      <ResponsiveContainer width="100%" height={chartHeight}>
+      <ResponsiveContainer width="100%" height={chartHeight * scale}>
         <RechartsBarChart
           data={data}
           layout={orientation === "horizontal" ? "vertical" : "horizontal"}

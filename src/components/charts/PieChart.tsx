@@ -1,3 +1,4 @@
+import { useRootScale } from "@/hooks/useRootScale";
 import React from 'react';
 import {
   PieChart as RechartsPieChart,
@@ -35,11 +36,12 @@ export const PieChart: React.FC<PieChartProps> = ({
   outerRadius = 80,
   colors = defaultColors,
 }) => {
+  const scale = useRootScale();
   if (isLoading || !data || data.length === 0) {
     return (
       <div 
         className="flex items-center justify-center bg-muted/20 rounded-md"
-        style={{ height }}
+        style={{ height: height * scale }}
       >
         <span className="text-muted-foreground">Carregando dados...</span>
       </div>
@@ -79,7 +81,7 @@ export const PieChart: React.FC<PieChartProps> = ({
   };
 
   return (
-    <ResponsiveContainer width="100%" height={height}>
+    <ResponsiveContainer width="100%" height={height * scale}>
       <RechartsPieChart>
         <Pie
           data={data}
